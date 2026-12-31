@@ -22,6 +22,8 @@ class DiscordClient
    */
   public static var instance(get, never):DiscordClient;
 
+  static final SESSION_START_TIMESTAMP:Int = Std.int(Date.now().getTime() / 1000);
+
   static var _instance:Null<DiscordClient> = null;
 
   static function get_instance():DiscordClient
@@ -107,12 +109,12 @@ class DiscordClient
     presenceParamsCache = params;
 
     var presence:DiscordRichPresence = new DiscordRichPresence();
-
+    presence.startTimestamp = SESSION_START_TIMESTAMP;
     // Presence should always be playing the game.
     presence.type = DiscordActivityType_Playing;
 
     // Text when hovering over the large image. We just leave this as the game name.
-    presence.largeImageText = "Friday Night Funkin'";
+    presence.largeImageText = "Friday Night Funkin' Spark Engine";
 
     // State should be generally what the person is doing, like "In the Menus" or "Pico (Pico Mix) [Freeplay Hard]"
     presence.state = cast(params.state, Null<String>) ?? '';
@@ -122,7 +124,7 @@ class DiscordClient
     // The large image displaying what the user is doing.
     // This should probably be album art.
     // IMPORTANT NOTE: This can be an asset key uploaded to Discord's developer panel OR any URL you like.
-    presence.largeImageKey = cast(params.largeImageKey, Null<String>) ?? 'album-volume1';
+    presence.largeImageKey = 'spark-engine';
 
     // TODO: Make this use the song's album art.
     // presence.largeImageKey = "icon";
@@ -135,15 +137,10 @@ class DiscordClient
     // NOTE: In previous versions, this showed as "Elapsed", but now shows as playtime and doesn't look good
     // presence.startTimestamp = time - 10;
 
-    final button1:DiscordButton = new DiscordButton();
-    button1.label = 'Play on Web';
-    button1.url = Constants.URL_NEWGROUNDS;
-    presence.buttons[0] = button1;
-
-    final button2:DiscordButton = new DiscordButton();
-    button2.label = 'Download';
-    button2.url = Constants.URL_ITCH;
-    presence.buttons[1] = button2;
+   final button1:DiscordButton = new DiscordButton();
+   button1.label = 'View on GitHub';
+   button1.url = 'https://github.com/itskkobtw/SparkEngine';
+   presence.buttons[0] = button1;
 
     Discord.UpdatePresence(cpp.RawConstPointer.addressOf(presence));
   }
