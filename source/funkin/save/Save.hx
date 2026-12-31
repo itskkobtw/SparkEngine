@@ -101,6 +101,7 @@ class Save implements ConsoleClass
         naughtyness: true,
         downscroll: false,
         ghostTapping: true,
+        middleScroll: false,
         flashingLights: true,
         zoomCamera: true,
         debugDisplay: 'Off',
@@ -1127,7 +1128,13 @@ typedef SaveDataOptions =
   * @default `true`
   */
   var ghostTapping:Bool;
-  	
+  
+  /**
+  * If enabled, the player's strumline is positioned in the centre.
+  * @default `false`
+  */
+  var middleScroll:Bool;
+	
   /**
    * If disabled, flashing lights in the main menu and other areas will be less intense.
    * @default `true`

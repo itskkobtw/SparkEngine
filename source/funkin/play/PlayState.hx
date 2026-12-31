@@ -2235,9 +2235,15 @@ class PlayState extends MusicBeatSubState
     add(opponentStrumline);
 
     final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
-    // Position the player strumline on the right half of the screen
-    playerStrumline.x = (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0); // Classic style
-    // playerStrumline.x = FlxG.width - playerStrumline.width - Constants.STRUMLINE_X_OFFSET; // Centered style
+    // Position the player strumline.
+    if (Preferences.middleScroll)
+    {
+      playerStrumline.x = (FlxG.width - playerStrumline.width) / 2;
+    }
+    else
+    {
+      playerStrumline.x = (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0);
+    }
 
     playerStrumline.y = Preferences.downscroll ? FlxG.height - playerStrumline.height - Constants.STRUMLINE_Y_OFFSET - noteStyle.getStrumlineOffsets()[1] : Constants.STRUMLINE_Y_OFFSET;
 
@@ -2251,12 +2257,10 @@ class PlayState extends MusicBeatSubState
     opponentStrumline.zIndex = 1000;
     opponentStrumline.cameras = [camHUD];
 
-    #if mobile
-    if (Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows && !ControlsHandler.hasExternalInputDevice)
+    if (Preferences.middleScroll)
     {
-      initNoteHitbox();
+      opponentStrumline.hideStrumline();
     }
-    #end
 
     playerStrumline.fadeInArrows();
     opponentStrumline.fadeInArrows();

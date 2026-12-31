@@ -131,6 +131,25 @@ class Preferences
   }
 
   /**
+  * If enabled, the player's strumline is positioned in the centre.
+  * @default `false`
+  */
+  public static var middleScroll(get, set):Bool;
+
+  static function get_middleScroll():Bool
+  {
+    return Save?.instance?.options?.middleScroll ?? false;
+  }
+
+  static function set_middleScroll(value:Bool):Bool
+  {
+    var save:Save = Save.instance;
+    save.options.middleScroll = value;
+    Save.system.flush();
+    return value;
+  }
+  
+  /**
    * If disabled, flashing lights in the main menu and other areas will be less intense.
    * @default `true`
    */

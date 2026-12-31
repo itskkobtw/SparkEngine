@@ -121,11 +121,16 @@ class PreferencesMenu extends Page<OptionsState.OptionsMenuPageName>
       Preferences.downscroll, #if mobile ControlsHandler.hasExternalInputDevice
       || Preferences.controlsScheme != FunkinHitboxControlSchemes.Arrows #end);
 
-    createPrefItemCheckbox('Ghost Tapping', 'When enabled, pressing keys without nearby notes will not cause a miss.', function(value:Bool):Void
+     createPrefItemCheckbox('Ghost Tapping', 'When enabled, pressing keys without nearby notes will not cause a miss.', function(value:Bool):Void
     {
       Preferences.ghostTapping = value;
     }, Preferences.ghostTapping);
-    createPrefItemPercentage('Strumline Background', 'Show a semi-transparent background behind the strumline.', function(value:Int):Void
+
+    createPrefItemCheckbox('Middlescroll', 'When enabled, your notes are positioned in the centre of the screen.', function(value:Bool):Void
+    {
+      Preferences.middleScroll = value;
+    }, Preferences.middleScroll);
+      createPrefItemPercentage('Strumline Background', 'Show a semi-transparent background behind the strumline.', function(value:Int):Void
     {
       Preferences.strumlineBackgroundOpacity = value;
     }, Preferences.strumlineBackgroundOpacity);

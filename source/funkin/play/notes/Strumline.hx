@@ -1379,6 +1379,10 @@ class Strumline extends FlxSpriteGroup
    * Play a fade in animation on all arrows in the strumline.
    * Used when starting a song in Freeplay mode.
    */
+   /**
+   * Play a fade in animation on all arrows in the strumline.
+   * Used when starting a song in Freeplay mode.
+   */
   public function fadeInArrows():Void
   {
     for (index => arrow in this.strumlineNotes.members.keyValueIterator())
@@ -1397,6 +1401,16 @@ class Strumline extends FlxSpriteGroup
     {
       fadeOutArrow(index, arrow);
     }
+  }
+
+  public function hideStrumline():Void
+  {
+   strumlineNotes.visible = false;
+   background.visible = false;
+   notes.visible = false;
+   holdNotes.visible = false;
+   noteHoldCovers.visible = false;
+   noteSplashes.visible = false;
   }
 
   /**
