@@ -1,59 +1,256 @@
-# Compiling Friday Night Funkin'
 
-0. Setup
-    - Download Haxe from [Haxe.org](https://haxe.org)
-    - Download Git from [git-scm.com](https://www.git-scm.com)
-    - Do NOT download the repository using the Download ZIP button on GitHub or you may run into errors!
-    - Instead, open a command prompt and do the following steps...
-1. Run `cd the\directory\you\want\the\source\code\in` to specify which folder the command prompt is working in.
-    - For example, `cd C:\Users\YOURNAME\Documents` would instruct the command prompt to perform the next steps in your Documents folder.
-2. Run `git clone https://github.com/FunkinCrew/funkin.git` to clone the base repository.
-3. Run `cd funkin` to enter the cloned repository's directory.
-4. Run `git submodule update --init --recursive` to download the game's assets.
-    - NOTE: By performing this operation, you are downloading Content which is proprietary and protected by national and international copyright and trademark laws. See [the LICENSE.md file for the funkin.assets](https://github.com/FunkinCrew/funkin.assets/blob/main/LICENSE.md) repo for more information.
-5. Run `haxelib --global install hmm` and then `haxelib --global run hmm setup` to install hmm.json
-6. Run `hmm install` to install all haxelibs of the current branch.
-    - If you have issues installing Lime, try utilizing Funkin's patched libraries for hmm and haxelib: `haxelib --global git haxelib https://github.com/FunkinCrew/haxelib.git` and `haxelib --global git hmm  https://github.com/FunkinCrew/hmm.git`
-7. Perform additional platform setup
-   - For Windows, download the [Visual Studio Build Tools](https://aka.ms/vs/17/release/vs_BuildTools.exe)
-        - When prompted, select "Individual Components" and make sure to download the following:
-        - MSVC v143 VS 2022 C++ x64/x86 build tools
-        - Windows 10/11 SDK
-    - Mac: [`lime setup mac` Documentation](https://lime.openfl.org/docs/advanced-setup/macos/)
-    - Linux: [`lime setup linux` Documentation](https://lime.openfl.org/docs/advanced-setup/linux/)
-        - One of Funkin's dependencies uses libVLC, which requires you to install some development packages to be able to compile.
-          Command for Ubuntu/Debian-based systems: `sudo apt install libvlc-dev libvlccore-dev libvlccore9`, and for other distros, please refer to [hxvlc's documentation](https://github.com/MAJigsaw77/hxvlc?tab=readme-ov-file#dependencies).
-    - HTML5: Compiles without any extra setup.
-8. Run `lime rebuild <PLATFORM>` to build the lime NDLLs required for compilation.
-    - If you encounter any errors while building (ex. `No such file or directory`), lime's git submodules may be outdated. In that case, try the following steps below:
-        1. Run `cd .haxelib/lime/git` to enter the local lime repository.
-        2. Run the following commands to initialize lime's submodules:
-            - `git submodule init`
-            - `git submodule sync`
-            - `git submodule update`
-            - `lime rebuild tools`
-        3. Run `cd ../../..` to navigate back to the Funkin repository.
-        4. Run `lime rebuild <PLATFORM> -clean` to build the lime NDLLs.
-9. Run `haxelib run lime setup` to set up Lime.
-10. `lime test <PLATFORM>` to build and launch the game for your platform (for example, `lime test windows`).
+# Compiling Spark Engine
 
-## Build Flags
+This guide explains how to set up your development environment, install the required dependencies, and compile Spark Engine from source.
 
-There are several useful build flags you can add to a build to affect how it works. A full list can be found in `project.hxp`, but here's information on some of them:
+## 1. Prerequisites
 
-- `-debug` to build the game in debug mode. This automatically enables several useful debug features.
-    - This includes enabling in-game debug functions, disabling compile-time optimizations, enabling asset redirection (see below), and enabling the VSCode debug server (which can slow the game on some machines but allows for powerful debugging through breakpoints).
-    - `-DGITHUB_BUILD` will enable in-game debug functions (such as the ability to time travel in a song by pressing `PgUp`/`PgDn`), without enabling the other stuff.
-- `-DFEATURE_POLYMOD_MODS` or `-DNO_FEATURE_POLYMOD_MODS` to forcibly enable or disable modding support.
-- `-DREDIRECT_ASSETS_FOLDER` or `-DNO_REDIRECT_ASSETS_FOLDER` to forcibly enable or disable asset redirection.
-    - This feature causes the game to load exported assets from the project's assets folder rather than the exported one. Great for fast iteration, but the game will break if you try to zip it up and send it to someone, so it's disabled for release builds.
-- `-DFEATURE_DISCORD_RPC` or `-DNO_FEATURE_DISCORD_RPC` to forcibly enable or disable support for Discord Rich Presence.
-- `-DFEATURE_VIDEO_PLAYBACK` or `-DNO_FEATURE_VIDEO_PLAYBACK` to forcibly enable or disable video cutscene support.
-- `-DFEATURE_SCREENSHOTS` or `-DNO_FEATURE_SCREENSHOTS` to forcibly enable or disable the screenshots feature.
-- `-DFEATURE_CHART_EDITOR` or `-DNO_FEATURE_CHART_EDITOR` to forcibly enable or disable the chart editor in the Debug menu.
-- `-DFEATURE_STAGE_EDITOR` to forcibly enable the experimental stage editor.
-- `-DFEATURE_GHOST_TAPPING` to forcibly enable an experimental gameplay change to the anti-mash system.
+Before compiling, ensure you have installed the following:
+
+- [Haxe](https://haxe.org/)
+- [Git](https://git-scm.com/)
+
+**Important:** Do not download the repository using GitHub's Download ZIP button. This can cause issues with Git submodules and dependencies.
+
+Instead, use Git to clone the repository.
+
+## 2. Downloading the Source Code
+
+1. Open Command Prompt or PowerShell.
+2. Navigate to the directory where you want to store the source code:
+
+   ```powershell
+   cd C:\Users\YOURNAME\Documents
+   ```
+
+3. Clone the Spark Engine repository:
+
+   ```powershell
+   git clone YOUR_SPARK_ENGINE_REPOSITORY_URL
+   ```
+
+4. Enter the repository directory:
+
+   ```powershell
+   cd SparkEngine
+   ```
+
+5. Download the required Git submodules:
+
+   ```powershell
+   git submodule update --init --recursive
+   ```
+
+   **Note:** This operation downloads game assets that are proprietary and protected by national and international copyright and trademark laws. Refer to the [Funkin Assets License](https://github.com/FunkinCrew/funkin.assets/blob/main/LICENSE.md) for more information.
+
+## 3. Installing Haxe Dependencies
+
+Spark Engine uses Haxe libraries (haxelibs) to provide the functionality required to compile the game.
+
+1. Install HMM globally:
+
+   ```powershell
+   haxelib --global install hmm
+   ```
+
+2. Configure HMM:
+
+   ```powershell
+   haxelib --global run hmm setup
+   ```
+
+3. Install the project's dependencies:
+
+   ```powershell
+   hmm install
+   ```
+
+   This installs all Haxe libraries specified by the current branch.
+
+**Having issues installing Lime?**
+
+Try using Funkin's patched versions of Haxelib and HMM:
+
+```powershell
+haxelib --global git haxelib https://github.com/FunkinCrew/haxelib.git
+haxelib --global git hmm https://github.com/FunkinCrew/hmm.git
+```
+
+After installing these, run `hmm install` again.
+
+## 4. Platform-Specific Setup
+
+Additional development tools are required depending on your target platform.
+
+### Windows
+
+Download and install [Visual Studio Build Tools](https://aka.ms/vs/17/release/vs_BuildTools.exe).
+
+During installation, select **Individual Components** and ensure the following are installed:
+
+- MSVC v143 VS 2022 C++ x64/x86 Build Tools
+- Windows 10/11 SDK
+
+### macOS
+
+Follow the official [Lime macOS Setup Guide](https://lime.openfl.org/docs/advanced-setup/macos/).
+
+### Linux
+
+Follow the official [Lime Linux Setup Guide](https://lime.openfl.org/docs/advanced-setup/linux/).
+
+One of Spark Engine's dependencies uses libVLC, which requires additional development packages.
+
+For Ubuntu and Debian-based distributions, run:
+
+```bash
+sudo apt install libvlc-dev libvlccore-dev libvlccore9
+```
+
+For other distributions, refer to the [hxvlc dependency documentation](https://github.com/MAJigsaw77/hxvlc?tab=readme-ov-file#dependencies).
+
+### HTML5
+
+No additional platform setup is required.
+
+## 5. Building Lime Dependencies
+
+Before compiling the game, you must build Lime's native dependencies (NDLLs) for your target platform.
+
+Run:
+
+```powershell
+lime rebuild <PLATFORM>
+```
+
+Replace `<PLATFORM>` with your target platform.
+
+### Fixing Lime Submodule Errors
+
+If you encounter errors such as `No such file or directory` while rebuilding Lime, its Git submodules may be outdated or missing.
+
+Follow these steps:
+
+1. Navigate to Lime's local repository:
+
+   ```powershell
+   cd .haxelib/lime/git
+   ```
+
+2. Initialize and update the submodules:
+
+   ```powershell
+   git submodule init
+   git submodule sync
+   git submodule update
+   ```
+
+3. Rebuild Lime's tools:
+
+   ```powershell
+   lime rebuild tools
+   ```
+
+4. Return to the Spark Engine repository:
+
+   ```powershell
+   cd ../../..
+   ```
+
+5. Clean and rebuild Lime:
+
+   ```powershell
+   lime rebuild <PLATFORM> -clean
+   ```
+
+## 6. Setting Up Lime
+
+Once the dependencies have been installed and built, configure Lime:
+
+```powershell
+haxelib run lime setup
+```
+
+Follow any additional prompts displayed in the terminal.
+
+## 7. Compiling Spark Engine
+
+You're now ready to compile and launch Spark Engine!
+
+Run:
+
+```powershell
+lime test <PLATFORM>
+```
+
+For example, to compile and launch the Windows version:
+
+```powershell
+lime test windows
+```
+
+Replace `<PLATFORM>` with your desired target platform.
+
+---
+
+# Build Flags
+
+Spark Engine supports several build flags that can modify compilation behaviour and enable or disable specific features.
+
+A complete list of available flags can be found in `project.hxp`.
+
+## Debugging
+
+| Flag | Description |
+|---|---|
+| `-debug` | Compiles the game in debug mode. |
+| `-DGITHUB_BUILD` | Enables selected in-game debugging functionality without enabling the other debug features. |
+
+The `-debug` flag automatically enables several development features:
+
+- In-game debug functionality.
+- Disabled compile-time optimisations.
+- Asset redirection.
+- VSCode debug server support.
+
+**Note:** The VSCode debug server can impact performance on some machines, but allows debugging through breakpoints.
+
+The `-DGITHUB_BUILD` flag enables selected in-game debugging functionality, including song time travel using `PgUp` and `PgDn`, without enabling the other debug features.
+
+## Feature Flags
+
+The following flags can be used to explicitly enable or disable individual features.
+
+| Feature | Enable | Disable |
+|---|---|---|
+| Polymod Mod Support | `-DFEATURE_POLYMOD_MODS` | `-DNO_FEATURE_POLYMOD_MODS` |
+| Asset Redirection | `-DREDIRECT_ASSETS_FOLDER` | `-DNO_REDIRECT_ASSETS_FOLDER` |
+| Discord Rich Presence | `-DFEATURE_DISCORD_RPC` | `-DNO_FEATURE_DISCORD_RPC` |
+| Video Playback | `-DFEATURE_VIDEO_PLAYBACK` | `-DNO_FEATURE_VIDEO_PLAYBACK` |
+| Screenshots | `-DFEATURE_SCREENSHOTS` | `-DNO_FEATURE_SCREENSHOTS` |
+| Chart Editor | `-DFEATURE_CHART_EDITOR` | `-DNO_FEATURE_CHART_EDITOR` |
+
+## Experimental Features
+
+The following flags enable experimental functionality:
+
+- `-DFEATURE_STAGE_EDITOR` – Enables the experimental Stage Editor.
+- `-DFEATURE_GHOST_TAPPING` – Enables an experimental gameplay change to the anti-mash system.
+
+## Asset Redirection
+
+Asset redirection allows the game to load exported assets directly from the project's assets folder instead of the exported game directory.
+
+This is particularly useful during development, as it allows faster iteration without repeatedly exporting assets.
+
+**Important:** Asset redirection should be disabled for release builds. Builds using this feature may break when packaged and distributed to other users.
+
+---
 
 # Troubleshooting
 
-If you experience any issues during the compilation process, DO NOT open an issue on GitHub. Instead, check the [Troubleshooting Guide](TROUBLESHOOTING.md) for steps on how to resolve common problems.
+Encountering issues while compiling Spark Engine?
+
+Before opening an issue on GitHub, check the [Spark Engine Troubleshooting Guide](TROUBLESHOOTING.md).
+
+It contains solutions to common compilation problems and guidance for resolving development environment issues.
