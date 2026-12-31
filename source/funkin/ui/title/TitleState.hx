@@ -42,6 +42,10 @@ class TitleState extends MusicBeatState
   override public function create():Void
   {
     super.create();
+    funkin.api.discord.DiscordClient.instance.setPresence({
+    state: "On the Title Screen",
+    details: "Press Enter to Start"
+    });
     swagShader = new ColorSwap();
 
     curWacky = FlxG.random.getObject(getIntroTextShit());

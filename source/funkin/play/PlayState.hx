@@ -2160,20 +2160,8 @@ class PlayState extends MusicBeatSubState
       iconP2.cameras = [camHUD];
 
       #if FEATURE_DISCORD_RPC
-      if (currentSong.isDiscordRPCAnonymous())
-      {
-        discordRPCAlbum = 'album-volume1';
-        discordRPCIcon = 'icon-face';
-      }
-      else
-      {
-        var albumEntry:Null<funkin.ui.freeplay.Album> = funkin.data.freeplay.album.AlbumRegistry.instance.fetchEntry(currentChart?.album ?? '');
-        var album:Null<String> = albumEntry?.getDiscordRPCImage() ?? (currentChart?.album ?? '');
-        var icon:Null<String> = currentChart?.discordRPCImage ?? 'icon-${dad.getHealthIconId()}';
-
-        discordRPCAlbum = album;
-        discordRPCIcon = icon;
-      }
+      discordRPCAlbum = 'spark-engine';
+      discordRPCIcon = 'icon-${dad.getHealthIconId()}';
       #end
     }
 
