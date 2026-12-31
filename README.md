@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme_images/FNF_logo.png" width="800" alt="Friday Night Funkin' logo">
+<img src="docs/readme_images/FNF_logo21.png" width="800" alt="Friday Night Funkin' logo">
 
 <h1>Spark Engine</h1>
 
