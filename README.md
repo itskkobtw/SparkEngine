@@ -1,30 +1,14 @@
-::: {align="center"}
-`<img src="docs/readme_images/FNF_logo.png" width="800" alt="Friday Night Funkin' logo">`{=html}
+<div align="center">
 
-```{=html}
-<h1>
-```
-Spark Engine
-```{=html}
-</h1>
-```
-```{=html}
-<h2>
-```
-A customised Friday Night Funkin' engine built on the V-Slice codebase.
-```{=html}
-</h2>
-```
-```{=html}
-<p>
-```
-Spark Engine is a personal engine project for developing and running my
-own Friday Night Funkin' mods, with the flexibility to give each mod its
-own menus, interface, visuals, and gameplay presentation.
-```{=html}
-</p>
-```
-:::
+<img src="docs/readme_images/FNF_logo.png" width="800" alt="Friday Night Funkin' logo">
+
+<h1>Spark Engine</h1>
+
+<h3>A customised Friday Night Funkin' engine built on the V-Slice codebase.</h3>
+
+<p>Spark Engine is a personal engine project for developing and running my own Friday Night Funkin' mods, with the flexibility to give each mod its own menus, interface, visuals, and gameplay presentation.</p>
+
+</div>
 
 ------------------------------------------------------------------------
 
@@ -135,7 +119,8 @@ file](https://github.com/FunkinCrew/funkin.assets/blob/main/exclude/data/credits
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
-Spark Engine is an independent fan project and is not an official Friday
-Night Funkin' release.
-:::
+<div align="center">
+
+Spark Engine is an independent fan project and is not an official Friday Night Funkin' release.
+
+</div>
