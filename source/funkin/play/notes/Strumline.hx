@@ -160,9 +160,8 @@ class Strumline extends FlxSpriteGroup
    */
   public var strumlineScale(default, null):FlxPoint;
 
-  #if FEATURE_GHOST_TAPPING
   var ghostTapTimer:Float = 0.0;
-  #end
+  
 
   /**
    * Handles note vibrations for this strumline
@@ -328,7 +327,6 @@ class Strumline extends FlxSpriteGroup
     #end
   }
 
-  #if FEATURE_GHOST_TAPPING
   /**
    * @return `true` if no notes are in range of the strumline and the player can spam without penalty.
    */
@@ -350,8 +348,7 @@ class Strumline extends FlxSpriteGroup
 
     // **yippee**
     return true;
-  }
-  #end
+   }
 
   /**
    * Return notes that are within `Constants.HIT_WINDOW` ms of the strumline.

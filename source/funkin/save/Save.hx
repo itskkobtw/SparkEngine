@@ -100,6 +100,7 @@ class Save implements ConsoleClass
         framerate: #if mobile refreshRate #else 60 #end,
         naughtyness: true,
         downscroll: false,
+        ghostTapping: true,
         flashingLights: true,
         zoomCamera: true,
         debugDisplay: 'Off',
@@ -1114,13 +1115,19 @@ typedef SaveDataOptions =
    * @default `true`
    */
   var naughtyness:Bool;
-
+  
   /**
-   * If enabled, the strumline is at the bottom of the screen rather than the top.
-   * @default `false`
-   */
+  * If enabled, the strumline is at the bottom of the screen.
+  * @default `false`
+  */
   var downscroll:Bool;
-
+ 
+  /**
+  * If enabled, pressing keys without nearby notes does not cause a miss.
+  * @default `true`
+  */
+  var ghostTapping:Bool;
+  	
   /**
    * If disabled, flashing lights in the main menu and other areas will be less intense.
    * @default `true`
