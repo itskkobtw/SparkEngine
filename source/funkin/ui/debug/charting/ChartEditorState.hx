@@ -2466,8 +2466,6 @@ class ChartEditorState extends UIState // UIState derives from MusicBeatState
       return;
     }
 
-    funkin.modding.PolymodHandler.forceReloadAssets();
-
     // Create a new instance of the current substate, so old data is cleared.
     this.resetSubState();
 

@@ -2290,7 +2290,7 @@ class FreeplayState extends MusicBeatSubState
       FlxTransitionableState.skipNextTransOut = true;
       if (Type.getClass(_parentState) == MainMenuState)
       {
-        FunkinSound.playMusic('freakyMenu', {
+        FunkinSound.playMusic('freakyMenu2', {
           overrideExisting: true,
           restartTrack: false,
           // Continue playing this music between states, until a different music track gets played.

@@ -68,10 +68,6 @@ class Main extends Sprite
     // You can remove this line if you want to read debug messages.
     openfl.utils._internal.Log.level = openfl.utils._internal.Log.LogLevel.INFO;
 
-    // Load mods to override assets.
-    // TODO: Replace with loadEnabledMods() once the user can configure the mod list.
-    funkin.modding.PolymodHandler.loadAllMods();
-
     if (stage != null)
     {
       init();
@@ -152,6 +148,8 @@ class Main extends Sprite
 
     // George recommends binding the save before FlxGame is created.
     Save.load();
+
+    funkin.modding.PolymodHandler.initializeScripting();
 
     #if hxvlc
     // Initialize hxvlc's Handle here so the videos are loading faster.

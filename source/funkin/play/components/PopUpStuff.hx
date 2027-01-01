@@ -1,5 +1,9 @@
+
 package funkin.play.components;
 
+import flixel.text.FlxText;
+import flixel.FlxBasic;
+import flixel.util.FlxColor;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.tweens.FlxTween;
 import funkin.graphics.FunkinSprite;
@@ -7,28 +11,22 @@ import funkin.util.EaseUtil;
 import funkin.play.notes.notestyle.NoteStyle;
 
 @:nullSafety
-class PopUpStuff extends FlxTypedGroup<FunkinSprite>
+class PopUpStuff extends FlxTypedGroup<FlxBasic>
 {
-  /**
-   * The current note style to use. This determines which graphics to display.
-   * For example, Week 6 uses the `pixel` note style, and mods can create their own.
-   */
   var noteStyle:NoteStyle;
 
-  /**
-   * Offsets that are applied to all elements, independent of the note style.
-   * Used to allow scripts to reposition the elements.
-   */
   var offsets:Array<Int> = [0, 0];
+
+  // Keeps track of the currently displayed timing text.
+  var activeTimingText:Null<FlxText> = null;
 
   override public function new(noteStyle:NoteStyle)
   {
     super();
-
     this.noteStyle = noteStyle;
   }
 
-  public function displayRating(daRating:Null<String>)
+  public function displayRating(daRating:Null<String>, hitDiff:Float = 0):Void
   {
     if (daRating == null) daRating = "good";
 
@@ -44,6 +42,7 @@ class PopUpStuff extends FlxTypedGroup<FunkinSprite>
 
     rating.x += offsets[0];
     rating.y += offsets[1];
+
     var styleOffsets = noteStyle.getJudgementSpriteOffsets(daRating);
     rating.x += styleOffsets[0];
     rating.y += styleOffsets[1];
@@ -56,8 +55,68 @@ class PopUpStuff extends FlxTypedGroup<FunkinSprite>
 
     add(rating);
 
+    // Remove the previous timing text immediately.
+    if (activeTimingText != null)
+    {
+      remove(activeTimingText, true);
+      activeTimingText.destroy();
+      activeTimingText = null;
+    }
+
+    // Choose the timing text colour based on judgement.
+    var timingColor:FlxColor = switch (daRating)
+    {
+      case 'sick': FlxColor.BLUE;
+      case 'good': FlxColor.GREEN;
+      case 'bad': FlxColor.RED;
+      case 'shit': FlxColor.GRAY;
+      default: FlxColor.WHITE;
+    };
+
+    // Create the timing text.
+    var timingText:FlxText = new FlxText(
+      0,
+      rating.y + rating.height + 2,
+      150,
+      '${hitDiff > 0 ? "+" : ""}${Std.int(Math.round(hitDiff))}ms',
+      20
+    );
+
+    timingText.setFormat(
+      null,
+      20,
+      timingColor,
+      CENTER,
+      FlxTextBorderStyle.OUTLINE,
+      FlxColor.BLACK
+    );
+
+    timingText.x = rating.x + (rating.width - timingText.width) / 2;
+    timingText.zIndex = 1002;
+
+    timingText.acceleration.y = 550;
+    timingText.velocity.y = rating.velocity.y;
+    timingText.velocity.x = rating.velocity.x;
+
+    activeTimingText = timingText;
+    add(timingText);
+
     var fadeEase = noteStyle.isJudgementSpritePixel(daRating) ? EaseUtil.stepped(2) : null;
 
+    // Fade timing text out quickly.
+    FlxTween.tween(timingText, {alpha: 0}, 0.25, {
+      onComplete: function(tween:FlxTween)
+      {
+        remove(timingText, true);
+        timingText.destroy();
+
+        if (activeTimingText == timingText)
+          activeTimingText = null;
+      },
+      ease: fadeEase
+    });
+
+    // Existing judgement fade.
     FlxTween.tween(rating, {alpha: 0}, 0.2, {
       onComplete: function(tween:FlxTween)
       {
@@ -79,12 +138,12 @@ class PopUpStuff extends FlxTypedGroup<FunkinSprite>
       seperatedScore.push(tempCombo % 10);
       tempCombo = Std.int(tempCombo / 10);
     }
+
     while (seperatedScore.length < 3)
       seperatedScore.push(0);
 
-    // seperatedScore.reverse();
-
     var daLoop:Int = 1;
+
     for (digit in seperatedScore)
     {
       var numScore:Null<FunkinSprite> = noteStyle.buildComboNumSprite(digit);
@@ -95,6 +154,7 @@ class PopUpStuff extends FlxTypedGroup<FunkinSprite>
 
       numScore.x += offsets[0];
       numScore.y += offsets[1];
+
       var styleOffsets = noteStyle.getComboNumSpriteOffsets(digit);
       numScore.x += styleOffsets[0];
       numScore.y += styleOffsets[1];

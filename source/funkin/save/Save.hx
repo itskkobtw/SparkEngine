@@ -102,6 +102,7 @@ class Save implements ConsoleClass
         downscroll: false,
         ghostTapping: true,
         middleScroll: false,
+        comboMilestones: true,
         flashingLights: true,
         zoomCamera: true,
         debugDisplay: 'Off',
@@ -146,11 +147,7 @@ class Save implements ConsoleClass
         noAds: false
       },
       #end
-      mods: {
-        // No mods enabled.
-        enabledMods: [],
-        modOptions: [],
-      },
+
       unlocks: {
         // Default to having seen the default character.
         charactersSeen: ["bf"],
@@ -211,16 +208,6 @@ class Save implements ConsoleClass
   #end
 
   /**
-   * NOTE: Modifications will not be saved without calling `Save.flush()`!
-   */
-  public var modOptions(get, never):Map<String, Dynamic>;
-
-  function get_modOptions():Map<String, Dynamic>
-  {
-    return data.mods.modOptions;
-  }
-
-  /**
    * The user's current volume setting.
    */
   @:saveProperty(data.volume)
@@ -237,19 +224,10 @@ class Save implements ConsoleClass
   ///
 
   /**
-   * The current session ID for the logged-in Newgrounds user, or null if the user is cringe.
-   */
+  * The current session ID for the logged-in Newgrounds user, or null if the user is cringe.
+  */
   @:saveProperty(data.api.newgrounds.sessionId)
   public var ngSessionId:SaveProperty<Null<String>>;
-
-  ///
-  /// MODS
-  ///
-  @:saveProperty(data.mods.enabledMods)
-  public var enabledModDirs:SaveProperty<Array<String>>;
-  ///
-  /// CHART EDITOR OPTIONS
-  ///
   @:saveProperty(data.optionsChartEditor.previousFiles, [])
   public var chartEditorPreviousFiles:SaveProperty<Array<String>>;
   @:saveProperty(data.optionsChartEditor.hasBackup, false)
@@ -734,37 +712,6 @@ class Save implements ConsoleClass
   }
 
   /**
-   * Retrieve the mod options object for a given mod ID.
-   * This is a dynamic object that mods can write any values they like to.
-   *
-   * @param modId The mod ID to retrieve
-   * @return The mod options for the given mod ID.
-   */
-  public function getModOptions(modId:String):Dynamic
-  {
-    if (!data.mods.modOptions.exists(modId))
-    {
-      data.mods.modOptions.set(modId, {
-      });
-    }
-
-    return data.mods.modOptions.get(modId);
-  }
-
-  /**
-   * Store the mod options object for a given mod ID.
-   * Call this function to ensure your changes get written to the user's save file.
-   *
-   * @param modId The mod ID to store data for.
-   * @param options The mod options object.
-   */
-  public function setModOptions(modId:String, options:Dynamic):Void
-  {
-    data.mods.modOptions.set(modId, options);
-    Save.system.flush();
-  }
-
-  /**
    * If you set slot to `2`, it will load an independent save file from slot 2.
    * @param slot
    */
@@ -993,8 +940,6 @@ typedef RawSaveData =
    */
   var favoriteSongs:Array<String>;
 
-  var mods:SaveDataMods;
-
   /**
    * The user's preferences specific to the Chart Editor.
    */
@@ -1046,14 +991,6 @@ typedef SaveHighScoresData =
    */
   var songs:SaveScoreSongsData;
 };
-
-typedef SaveDataMods =
-{
-  var enabledMods:Array<String>;
-  // TODO: Make this not trip up the serializer when debugging.
-  @:jignored
-  var modOptions:Map<String, Dynamic>;
-}
 
 /**
  * Key is the level ID, value is the SaveScoreLevelData.
@@ -1134,7 +1071,13 @@ typedef SaveDataOptions =
   * @default `false`
   */
   var middleScroll:Bool;
-	
+  
+  /**
+  * If enabled, combo milestone animations appear during gameplay.
+  * @default `true`
+  */
+  var comboMilestones:Bool;
+
   /**
    * If disabled, flashing lights in the main menu and other areas will be less intense.
    * @default `true`

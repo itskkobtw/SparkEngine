@@ -74,7 +74,6 @@ class ReloadAssetsDebugPlugin extends FlxBasic
     if ((state is MusicBeatState || state is MusicBeatSubState) && !isScripted) state.reloadAssets();
     else
     {
-      funkin.modding.PolymodHandler.forceReloadAssets();
 
       trace('Reloaded assets, checking for scripted state. Scripted: ' + isScripted + ', Path: ' + path);
       if (isScripted)

@@ -6,6 +6,7 @@ import flixel.addons.transition.FlxTransitionableState;
 import flixel.addons.transition.Transition;
 import funkin.ui.FullScreenScaleMode;
 import flixel.FlxCamera;
+import funkin.play.components.ComboMilestone;
 import flixel.FlxObject;
 import flixel.FlxSubState;
 import flixel.math.FlxMath;
@@ -1821,7 +1822,6 @@ class PlayState extends MusicBeatSubState
     // scripts might still need it, so we set it back to `this`
     instance = this;
 
-    funkin.modding.PolymodHandler.forceReloadAssets();
     if (lastParams == null)
     {
       throw 'No lastParams to refer to';
@@ -1920,7 +1920,34 @@ class PlayState extends MusicBeatSubState
         resyncVocals();
       }
     }
+    // Display classic combo milestone animations.
+    if (Preferences.comboMilestones
+      && playerStrumline != null
+      && FlxG.sound.music != null)
+    {
+      var shouldShowComboText:Bool = (Conductor.instance.currentBeat % 8 == 6);
 
+      shouldShowComboText = shouldShowComboText && (playerStrumline.getNotesOnScreen().length <= 0);
+      shouldShowComboText = shouldShowComboText
+        && ((playerStrumline.getNotesMayHit().length + playerStrumline.getHoldNotesHitOrMissed().length) <= 0);
+      shouldShowComboText = shouldShowComboText && (Highscore.tallies.combo > 5);
+
+      var songLength:Float = FlxG.sound.music.length;
+      var currentPosition:Float = Conductor.instance.songPosition;
+
+      shouldShowComboText = shouldShowComboText
+        && songLength > 0
+        && !(currentPosition >= songLength - songLength * 0.03);
+
+      if (shouldShowComboText)
+      {
+        var animShit:ComboMilestone = new ComboMilestone(-100, FlxG.height * 0.375, Highscore.tallies.combo);
+        animShit.scrollFactor.set(0.6, 0.6);
+        animShit.zIndex = 1100;
+        animShit.cameras = [camHUD];
+        add(animShit);
+      }
+    }
     if (playerStrumline != null) playerStrumline.onBeatHit();
     if (opponentStrumline != null) opponentStrumline.onBeatHit();
 
@@ -2010,14 +2037,14 @@ class PlayState extends MusicBeatSubState
     add(healthBar);
 
     // The score text below the health bar.
-    scoreText.x = healthBarBG.x + healthBarBG.width - 190;
+    scoreText.x = healthBarBG.x + healthBarBG.width - 480;
     scoreText.y = healthBarBG.y + 30;
     scoreText.alignment = RIGHT;
     scoreText.borderStyle = OUTLINE;
     scoreText.borderColor = FlxColor.BLACK;
     scoreText.letterSpacing = -1;
     scoreText.scrollFactor.set();
-    scoreText.zIndex = 802;
+    scoreText.zIndex = 851;
     add(scoreText);
 
     // Move the health bar to the HUD camera.
@@ -2737,7 +2764,7 @@ class PlayState extends MusicBeatSubState
   /**
      * Updates the position and contents of the score display.
      */
-  function updateScoreText():Void
+    function updateScoreText():Void
   {
     // TODO: Add functionality for modules to update the score text.
     if (isBotPlayMode)
@@ -2748,7 +2775,30 @@ class PlayState extends MusicBeatSubState
     {
       final SHOW_DECIMALS:Bool = false;
       final COMMA_SEPARATED:Bool = true;
-      scoreText.text = 'Score: ${FlxStringUtil.formatMoney(songScore, SHOW_DECIMALS, COMMA_SEPARATED)}';
+
+      var totalPlayed:Int = Highscore.tallies.sick
+        + Highscore.tallies.good
+        + Highscore.tallies.bad
+        + Highscore.tallies.shit
+        + Highscore.tallies.missed;
+
+      var accuracy:Float = 0;
+
+      if (totalPlayed > 0)
+      {
+        accuracy = (
+          Highscore.tallies.sick
+          + (Highscore.tallies.good * 0.7)
+          + (Highscore.tallies.bad * 0.4)
+        ) / totalPlayed * 100;
+      }
+
+      var roundedAccuracy:Float = Math.round(accuracy * 100) / 100;
+
+      scoreText.text =
+        'Score: ${FlxStringUtil.formatMoney(songScore, SHOW_DECIMALS, COMMA_SEPARATED)}'
+        + ' | Misses: ${Highscore.tallies.missed}'
+        + ' | Accuracy: ${roundedAccuracy}%';
     }
   }
 
@@ -3148,7 +3198,7 @@ class PlayState extends MusicBeatSubState
     {
       Highscore.tallies.totalNotesHit++;
       applyScore(event.score, event.judgement, event.healthChange, event.isComboBreak);
-      popUpScore(event.judgement);
+      popUpScore(event.judgement, null, event.hitDiff);
     }
   }
 
@@ -3348,25 +3398,26 @@ class PlayState extends MusicBeatSubState
   }
 
   /**
-     * Handles rating popups when a note is hit.
-     */
-  function popUpScore(daRating:String, ?combo:Int):Void
+ * Handles rating popups when a note is hit.
+ */
+function popUpScore(daRating:String, ?combo:Int, ?hitDiff:Float = 0):Void
+{
+  if (daRating == 'miss')
   {
-    if (daRating == 'miss')
-    {
-      // If daRating is 'miss', that means we made a mistake and should not continue.
-      FlxG.log.warn('popUpScore judged a note as a miss!');
-      // TODO: Remove this.
-      // comboPopUps.displayRating('miss');
-      return;
-    }
-    if (combo == null) combo = Highscore.tallies.combo;
-
-    comboPopUps.displayRating(daRating);
-    if (combo >= 10) comboPopUps.displayCombo(combo);
-
-    if (vocals != null) vocals.playerVolume = playerVocalsVolume;
+    FlxG.log.warn('popUpScore judged a note as a miss!');
+    return;
   }
+
+  if (combo == null) combo = Highscore.tallies.combo;
+  
+  trace('HIT TIMING: ${hitDiff}ms');
+
+  if (combo >= 10) comboPopUps.displayCombo(combo);
+
+  comboPopUps.displayRating(daRating, hitDiff);
+
+  if (vocals != null) vocals.playerVolume = playerVocalsVolume;
+}
 
   /**
      * Handle keyboard inputs during cutscenes.

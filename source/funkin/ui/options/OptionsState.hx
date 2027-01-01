@@ -117,7 +117,7 @@ class OptionsState extends MusicBeatState
     }
     FlxG.sound.music.fadeOut(0.5, 0, function(tw)
     {
-      FunkinSound.playMusic('freakyMenu', {
+      FunkinSound.playMusic('freakyMenu2', {
         startingVolume: 0,
         overrideExisting: true,
         restartTrack: true,
@@ -352,7 +352,6 @@ enum abstract OptionsMenuPageName(String) to PageName
   public var Options = 'options';
   public var Controls = 'controls';
   public var Colors = 'colors';
-  public var Mods = 'mods';
   public var Preferences = 'preferences';
   public var Offsets = 'offsets';
   public var SaveData = 'saveData';

@@ -114,14 +114,14 @@ class PreferencesMenu extends Page<OptionsState.OptionsMenuPageName>
       Preferences.naughtyness = value;
     }, Preferences.naughtyness);
     #end
-        createPrefItemCheckbox('Downscroll', 'When enabled, notes move downwards toward the strumline at the bottom of the screen.', function(value:Bool):Void
+         createPrefItemCheckbox('Downscroll', 'When enabled, notes move downwards toward the strumline at the bottom of the screen.', function(value:Bool):Void
     {
       Preferences.downscroll = value;
     },
       Preferences.downscroll, #if mobile ControlsHandler.hasExternalInputDevice
       || Preferences.controlsScheme != FunkinHitboxControlSchemes.Arrows #end);
 
-     createPrefItemCheckbox('Ghost Tapping', 'When enabled, pressing keys without nearby notes will not cause a miss.', function(value:Bool):Void
+    createPrefItemCheckbox('Ghost Tapping', 'When enabled, pressing keys without nearby notes will not cause a miss.', function(value:Bool):Void
     {
       Preferences.ghostTapping = value;
     }, Preferences.ghostTapping);
@@ -130,26 +130,18 @@ class PreferencesMenu extends Page<OptionsState.OptionsMenuPageName>
     {
       Preferences.middleScroll = value;
     }, Preferences.middleScroll);
-      createPrefItemPercentage('Strumline Background', 'Show a semi-transparent background behind the strumline.', function(value:Int):Void
+
+    createPrefItemCheckbox('Combo Milestones', 'When enabled, classic combo milestone animations appear during gameplay.', function(value:Bool):Void
+    {
+      Preferences.comboMilestones = value;
+    }, Preferences.comboMilestones);
+
+    createPrefItemPercentage('Strumline Background', 'Show a semi-transparent background behind the strumline.', function(value:Int):Void
     {
       Preferences.strumlineBackgroundOpacity = value;
     }, Preferences.strumlineBackgroundOpacity);
+
     #if FEATURE_HAPTICS
-    createPrefItemEnum('Haptics', 'When enabled, the game plays haptic feedback effects.', [
-      "All" => HapticsMode.ALL,
-      "Notes Only" => HapticsMode.NOTES_ONLY,
-      "None" => HapticsMode.NONE,
-    ], function(key:String, value:HapticsMode):Void
-    {
-      Preferences.hapticsMode = value;
-    }, switch (Preferences.hapticsMode)
-      {
-        case HapticsMode.NOTES_ONLY:
-          "Notes Only";
-        case HapticsMode.NONE:
-          "None";
-        default:
-          "All";
       });
     createPrefItemNumber('Haptics Intensity', 'Intensity multiplier for all haptic feedback effects.', function(value:Float)
     {

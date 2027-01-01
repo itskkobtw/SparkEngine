@@ -149,6 +149,25 @@ class Preferences
     return value;
   }
   
+    /**
+   * If enabled, combo milestone animations appear during gameplay.
+   * @default `true`
+   */
+  public static var comboMilestones(get, set):Bool;
+
+  static function get_comboMilestones():Bool
+  {
+    return Save?.instance?.options?.comboMilestones ?? true;
+  }
+
+  static function set_comboMilestones(value:Bool):Bool
+  {
+    var save:Save = Save.instance;
+    save.options.comboMilestones = value;
+    Save.system.flush();
+    return value;
+  }
+
   /**
    * If disabled, flashing lights in the main menu and other areas will be less intense.
    * @default `true`

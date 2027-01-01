@@ -733,22 +733,22 @@ class Constants
   /**
    * The path where our save data will be stored.
    */
-  public static inline final SAVE_PATH:String = 'FunkinCrew';
+  public static inline final SAVE_PATH:String = 'SparkCrew';
 
   /**
    * The name of our save slot.
    */
-  public static inline final SAVE_NAME:String = 'Funkin';
+  public static inline final SAVE_NAME:String = 'SparkEngine';
 
   /**
    * The legacy path where our save data was saved. Used for backwards compatibility.
    */
-  public static inline final SAVE_PATH_LEGACY:String = 'ninjamuffin99';
+  public static inline final SAVE_PATH_LEGACY:String = 'ItsKKOBTW';
 
   /**
    * The legacy save slot name, used for backwards compatibility.
    */
-  public static inline final SAVE_NAME_LEGACY:String = 'funkin';
+  public static inline final SAVE_NAME_LEGACY:String = 'SparkEngine';
 
   /**
    * We always use this save slot.

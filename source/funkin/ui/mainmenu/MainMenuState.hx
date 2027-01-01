@@ -194,8 +194,7 @@ class MainMenuState extends MusicBeatState
       // In order to prevent popup blockers from triggering,
       // we need to open the link as an immediate result of a keypress event,
       // so we can't wait for the flicker animation to complete.
-      var hasPopupBlocker:Bool = #if web true #else false #end;
-      createMenuItem('merch', 'mainmenu/merch', selectMerch, hasPopupBlocker);
+      var hasPopupBlocker:Bool = #if web true #else false #end;     
       #end
     }
     else
@@ -330,7 +329,7 @@ class MainMenuState extends MusicBeatState
 
   function playMenuMusic():Void
   {
-    FunkinSound.playMusic('freakyMenu', {
+    FunkinSound.playMusic('freakyMenu2', {
       overrideExisting: true,
       restartTrack: false,
       // Continue playing this music between states, until a different music track gets played.

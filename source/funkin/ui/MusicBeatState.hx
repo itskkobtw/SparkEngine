@@ -8,7 +8,6 @@ import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import funkin.audio.FunkinSound;
 import flixel.util.FlxSort;
-import funkin.modding.PolymodHandler;
 import funkin.modding.events.ScriptEvent;
 import funkin.modding.module.ModuleHandler;
 import funkin.util.SortUtil;
@@ -208,15 +207,13 @@ class MusicBeatState extends FlxTransitionableState implements IEventHandler
     add(rightWatermarkText);
   }
 
-  public function dispatchEvent(event:ScriptEvent)
+    public function dispatchEvent(event:ScriptEvent)
   {
     ModuleHandler.callEvent(event);
   }
 
   function reloadAssets()
   {
-    PolymodHandler.forceReloadAssets();
-
     // Create a new instance of the current state, so old data is cleared.
     FlxG.resetState();
   }

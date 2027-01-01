@@ -189,30 +189,13 @@ class TitleState extends MusicBeatState
     if (initialized) skipIntro();
     else
       initialized = true;
-
-    #if FEATURE_VIDEO_PLAYBACK
-    trace('Opening Attract state in ${Constants.TITLE_ATTRACT_DELAY} seconds...');
-    attractTimer = new FlxTimer().start(Constants.TITLE_ATTRACT_DELAY, (_:FlxTimer) -> moveToAttract());
-    #end
-  }
-
-  /**
-   * After sitting on the title screen for a while, transition to the attract screen.
-   */
-  function moveToAttract():Void
-  {
-    FlxG.sound.music.fadeOut(2.0, 0);
-    FlxG.camera.fade(FlxColor.BLACK, 2.0, false, function()
-    {
-      FlxG.switchState(() -> new AttractState());
-    });
   }
 
   function playMenuMusic():Void
   {
     var shouldFadeIn:Bool = (FlxG.sound.music == null);
     // Load music. Includes logic to handle BPM changes.
-    FunkinSound.playMusic('freakyMenu', {
+    FunkinSound.playMusic('freakyMenu2', {
       startingVolume: 0.0,
       overrideExisting: true,
       restartTrack: false,

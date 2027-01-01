@@ -8,7 +8,6 @@ import funkin.audio.FunkinSound;
 import funkin.modding.events.ScriptEvent;
 import funkin.modding.IScriptedClass.IEventHandler;
 import funkin.modding.module.ModuleHandler;
-import funkin.modding.PolymodHandler;
 import funkin.util.SortUtil;
 import funkin.util.WindowUtil;
 import flixel.util.FlxSort;
@@ -172,8 +171,6 @@ class MusicBeatSubState extends FlxSubState implements IEventHandler
 
   function reloadAssets()
   {
-    PolymodHandler.forceReloadAssets();
-
     // Restart the current state, so old data is cleared.
     FlxG.resetState();
   }
